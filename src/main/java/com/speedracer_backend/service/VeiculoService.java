@@ -89,6 +89,11 @@ public class VeiculoService {
                 .toList();
     }
 
+    // NOVO MÉTODO
+    public List<String> listarCategorias() {
+        return repository.buscarCategorias();
+    }
+
     public List<VeiculoDTO> buscarPorFaixaPreco(Double min, Double max) {
         return repository.findByPrecoBetween(min, max)
                 .stream()
@@ -98,37 +103,37 @@ public class VeiculoService {
 
     public VeiculoDTO salvar(Veiculo veiculo) {
 
-    Veiculo salvo = repository.save(veiculo);
+        Veiculo salvo = repository.save(veiculo);
 
-    return converterParaDTO(salvo);
+        return converterParaDTO(salvo);
     }
 
     public VeiculoDTO atualizar(Long id, Veiculo veiculoAtualizado) {
 
-    Veiculo veiculo = repository.findById(id)
-            .orElseThrow(() ->
-                    new VeiculoNaoEncontradoException(
-                            "Veículo com ID " + id + " não foi encontrado."
-                    )
-            );
+        Veiculo veiculo = repository.findById(id)
+                .orElseThrow(() ->
+                        new VeiculoNaoEncontradoException(
+                                "Veículo com ID " + id + " não foi encontrado."
+                        )
+                );
 
-    veiculo.setMarca(veiculoAtualizado.getMarca());
-    veiculo.setModelo(veiculoAtualizado.getModelo());
-    veiculo.setAno(veiculoAtualizado.getAno());
-    veiculo.setCor(veiculoAtualizado.getCor());
-    veiculo.setCombustivel(veiculoAtualizado.getCombustivel());
-    veiculo.setPreco(veiculoAtualizado.getPreco());
-    veiculo.setQuilometragem(veiculoAtualizado.getQuilometragem());
-    veiculo.setImagem(veiculoAtualizado.getImagem());
-    veiculo.setDisponivel(veiculoAtualizado.getDisponivel());
-    veiculo.setCambio(veiculoAtualizado.getCambio());
-    veiculo.setPortas(veiculoAtualizado.getPortas());
-    veiculo.setCategoria(veiculoAtualizado.getCategoria());
+        veiculo.setMarca(veiculoAtualizado.getMarca());
+        veiculo.setModelo(veiculoAtualizado.getModelo());
+        veiculo.setAno(veiculoAtualizado.getAno());
+        veiculo.setCor(veiculoAtualizado.getCor());
+        veiculo.setCombustivel(veiculoAtualizado.getCombustivel());
+        veiculo.setPreco(veiculoAtualizado.getPreco());
+        veiculo.setQuilometragem(veiculoAtualizado.getQuilometragem());
+        veiculo.setImagem(veiculoAtualizado.getImagem());
+        veiculo.setDisponivel(veiculoAtualizado.getDisponivel());
+        veiculo.setCambio(veiculoAtualizado.getCambio());
+        veiculo.setPortas(veiculoAtualizado.getPortas());
+        veiculo.setCategoria(veiculoAtualizado.getCategoria());
 
-    Veiculo atualizado = repository.save(veiculo);
+        Veiculo atualizado = repository.save(veiculo);
 
-    return converterParaDTO(atualizado);
-}
+        return converterParaDTO(atualizado);
+    }
 
     public void deletar(Long id) {
 

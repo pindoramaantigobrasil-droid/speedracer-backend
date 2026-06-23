@@ -4,7 +4,6 @@ import com.speedracer_backend.dto.VeiculoDTO;
 import com.speedracer_backend.model.Veiculo;
 import com.speedracer_backend.service.VeiculoService;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -41,7 +40,7 @@ public class VeiculoController {
     }
 
     @Operation(summary = "Buscar veículo por ID")
-    @GetMapping("/{id}")
+    @GetMapping("/id/{id}")
     public ResponseEntity<VeiculoDTO> buscarPorId(@PathVariable Long id) {
         return service.buscarPorId(id)
                 .map(ResponseEntity::ok)
@@ -66,6 +65,12 @@ public class VeiculoController {
         return service.buscarPorCategoria(categoria);
     }
 
+    @Operation(summary = "Listar categorias disponíveis")
+    @GetMapping("/categorias")
+    public List<String> listarCategorias() {
+        return service.listarCategorias();
+    }
+
     @Operation(summary = "Listar apenas veículos disponíveis")
     @GetMapping("/disponiveis")
     public List<VeiculoDTO> listarDisponiveis() {
@@ -81,21 +86,24 @@ public class VeiculoController {
         return service.buscarPorFaixaPreco(min, max);
     }
 
+    @Operation(summary = "Cadastrar veículo")
     @PostMapping
-public ResponseEntity<VeiculoDTO> cadastrar(
-        @Valid @RequestBody Veiculo veiculo) {
+    public ResponseEntity<VeiculoDTO> cadastrar(
+            @Valid @RequestBody Veiculo veiculo) {
 
-    return ResponseEntity.ok(service.salvar(veiculo));
-}
+        return ResponseEntity.ok(service.salvar(veiculo));
+    }
 
+    @Operation(summary = "Atualizar veículo")
     @PutMapping("/{id}")
-public ResponseEntity<VeiculoDTO> atualizar(
-        @PathVariable Long id,
-        @Valid @RequestBody Veiculo veiculo) {
+    public ResponseEntity<VeiculoDTO> atualizar(
+            @PathVariable Long id,
+            @Valid @RequestBody Veiculo veiculo) {
 
-    return ResponseEntity.ok(service.atualizar(id, veiculo));
-}
+        return ResponseEntity.ok(service.atualizar(id, veiculo));
+    }
 
+    @Operation(summary = "Excluir veículo")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletar(@PathVariable Long id) {
 

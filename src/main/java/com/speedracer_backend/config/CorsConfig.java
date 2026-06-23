@@ -26,10 +26,12 @@ public class CorsConfig {
                                 "POST",
                                 "PUT",
                                 "DELETE",
+                                "PATCH",
                                 "OPTIONS"
                         )
                         .allowedHeaders("*")
-                        .allowCredentials(true);
+                        .allowCredentials(true)
+                        .maxAge(3600);
             }
         };
     }
