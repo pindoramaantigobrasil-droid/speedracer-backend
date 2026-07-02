@@ -8,7 +8,6 @@ import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class VeiculoService {
@@ -56,10 +55,18 @@ public class VeiculoService {
                 .toList();
     }
 
-    public Optional<VeiculoDTO> buscarPorId(Long id) {
-        return repository.findById(id)
-                .map(this::converterParaDTO);
-    }
+    public VeiculoDTO buscarPorId(Long id) {
+
+    Veiculo veiculo = repository.findById(id)
+            .orElseThrow(() ->
+                    new VeiculoNaoEncontradoException(
+                            "Veículo com ID " + id + " não foi encontrado."
+                    )
+            );
+
+    return converterParaDTO(veiculo);
+
+}
 
     public List<VeiculoDTO> buscarPorMarca(String marca) {
         return repository.findByMarcaContainingIgnoreCase(marca)
